@@ -1,0 +1,134 @@
+<BR/><script language="javascript" type="text/javascript">
+				var ctrlSaisieLst = new Array();
+
+				var do_submit = true;
+				function do_post(form_name){
+					/*requiredInputs = $('input[required]:not(:disabled)');
+					for(var i= 0; i < requiredInputs.length; i++)
+					{
+						 var cinput = requiredInputs[i];
+						 if(!$(cinput).val()) {
+							 return false;
+						 }
+					}*/
+					ctrl_saisie();
+					if( do_submit == true ){			eval('document.'+form_name+'.submit();');
+					}
+				}
+				
+				$(function() {
+					$.each(ctrlSaisieLst, function(idx, ctrlSaisie) {
+						if (ctrlSaisie[3] == "si") {
+							$("FORM").find('input[id^="'+ctrlSaisie[1]+'"]').click(function(index) {
+								desactiver_zone($(this).val(), ctrlSaisie[4].split(";")[0].split(","), ctrlSaisie[4].split(";")[1]);
+							});
+							$("FORM").find('input[id^="'+ctrlSaisie[1]+'"]').each(function(index) {
+								if ($(this).is(":checked")) {
+									desactiver_zone($(this).val(), ctrlSaisie[4].split(";")[0].split(","), ctrlSaisie[4].split(";")[1]);
+								}
+							});
+							if($("FORM").find('input[id^="'+ctrlSaisie[1]+'"]:checked').length == 0) {
+								desactiver_zone('', ctrlSaisie[4].split(";")[0].split(","), ctrlSaisie[4].split(";")[1]);
+							}
+						}
+					});	
+				});
+				</script>
+<script language='javascript' type='text/javascript'>
+var tab_chps = new Array();
+</script>
+<div align=center>
+<FORM ACTION='questionnaire.php?theme_frame=301' METHOD='POST' NAME='form1'>
+<TABLE class='table-questionnaire' border='1'>
+<CAPTION><B>INFORMATIONS SUR LES ENSEIGNANTS/ TEACHER’S INFORMATION</B></CAPTION>
+	<TR class='ligne-impaire-left'>
+		<TD  rowspan='1'   valign=top class='police_gras'>&nbsp;&nbsp;</TD>
+		<TD nowrap  class='td_right'>A. Homme/Male&nbsp;</TD>
+		<TD nowrap  class='td_right'>B. Femme/Female&nbsp;</TD>
+		<TD nowrap  class='td_right'>C. Total&nbsp;</TD>
+	</TR>
+		<TR><TD COLSPAN='4' class='td_space_blanc'></TD></TR>
+	<TR class='ligne-paire-left'>
+		<TD  rowspan='1'   valign=top class='police_gras'>&nbsp;<span style='with:220px; display:inline-block'> Combien d'enseignants travaillaient dans cette école avant la situation d’urgence? / </br>How many teachers worked in this school prior to the emergency? </span>&nbsp;</TD>
+		<TD nowrap  class='td_right'>&nbsp;&nbsp;&nbsp;<INPUT NAME='NB_ENSEIG_AV_CRISE_H_0' TYPE='text' size = 20  ID='NB_ENSEIG_AV_CRISE_H_0' VALUE="$NB_ENSEIG_AV_CRISE_H_0" >
+&nbsp;</TD>
+		<TD nowrap  class='td_right'>&nbsp;&nbsp;&nbsp;<INPUT NAME='NB_ENSEIG_AV_CRISE_F_0' TYPE='text'   ID='NB_ENSEIG_AV_CRISE_F_0' VALUE="$NB_ENSEIG_AV_CRISE_F_0" >
+&nbsp;</TD>
+		<TD nowrap  class='td_right'>&nbsp;&nbsp;&nbsp;<INPUT NAME='NB_ENSEIG_AV_CRISE_T_0' TYPE='text'   ID='NB_ENSEIG_AV_CRISE_T_0' VALUE="$NB_ENSEIG_AV_CRISE_T_0" >
+&nbsp;</TD>
+	</TR>
+		<TR><TD COLSPAN='4' class='td_space_blanc'></TD></TR>
+	<TR class='ligne-impaire-left'>
+		<TD  rowspan='1'   valign=top class='police_gras'>&nbsp;<span style='with:220px; display:inline-block'> Combien d'enseignants ont été affectés? /</br>How many of the teachers have been affected by the emergency?   </span>&nbsp;</TD>
+		<TD nowrap  class='td_right'>&nbsp;&nbsp;&nbsp;<INPUT NAME='NB_ENSEIG_AFFECTES_H_0' TYPE='text'   ID='NB_ENSEIG_AFFECTES_H_0' VALUE="$NB_ENSEIG_AFFECTES_H_0" >
+&nbsp;</TD>
+		<TD nowrap  class='td_right'>&nbsp;&nbsp;&nbsp;<INPUT NAME='NB_ENSEIG_AFFECTES_F_0' TYPE='text'   ID='NB_ENSEIG_AFFECTES_F_0' VALUE="$NB_ENSEIG_AFFECTES_F_0" >
+&nbsp;</TD>
+		<TD nowrap  class='td_right'>&nbsp;&nbsp;&nbsp;<INPUT NAME='NB_ENSEIG_AFFECTES_T_0' TYPE='text'   ID='NB_ENSEIG_AFFECTES_T_0' VALUE="$NB_ENSEIG_AFFECTES_T_0" >
+&nbsp;</TD>
+	</TR>
+		<TR><TD COLSPAN='4' class='td_space_blanc'></TD></TR>
+	<TR class='ligne-paire-left'>
+		<TD  rowspan='1'   valign=top class='police_gras'>&nbsp;<span style='with:220px; display:inline-block'> Nombre d’enseignants victimes/ Number of teachers victims   </span>&nbsp;</TD>
+		<TD nowrap  class='td_right'>&nbsp;&nbsp;&nbsp;<INPUT NAME='NB_ENSEIG_VICTIMES_H_0' TYPE='text'   ID='NB_ENSEIG_VICTIMES_H_0' VALUE="$NB_ENSEIG_VICTIMES_H_0" >
+&nbsp;</TD>
+		<TD nowrap  class='td_right'>&nbsp;&nbsp;&nbsp;<INPUT NAME='NB_ENSEIG_VICTIMES_F_0' TYPE='text'   ID='NB_ENSEIG_VICTIMES_F_0' VALUE="$NB_ENSEIG_VICTIMES_F_0" >
+&nbsp;</TD>
+		<TD nowrap  class='td_right'>&nbsp;&nbsp;&nbsp;<INPUT NAME='NB_ENSEIG_VICTIMES_T_0' TYPE='text'   ID='NB_ENSEIG_VICTIMES_T_0' VALUE="$NB_ENSEIG_VICTIMES_T_0" >
+&nbsp;</TD>
+	</TR>
+		<TR><TD COLSPAN='4' class='td_space_blanc'></TD></TR>
+	<TR class='ligne-impaire-left'>
+		<TD  rowspan='1'   valign=top class='police_gras'>&nbsp;<span style='with:220px; display:inline-block'>Nombre des victimes blessés/Number of injured victims   </span>&nbsp;</TD>
+		<TD nowrap  class='td_right'>&nbsp;&nbsp;&nbsp;<INPUT NAME='NB_ENSEIG_VICT_BLESSE_H_0' TYPE='text'   ID='NB_ENSEIG_VICT_BLESSE_H_0' VALUE="$NB_ENSEIG_VICT_BLESSE_H_0" >
+&nbsp;</TD>
+		<TD nowrap  class='td_right'>&nbsp;&nbsp;&nbsp;<INPUT NAME='NB_ENSEIG_VICT_BLESSE_F_0' TYPE='text'   ID='NB_ENSEIG_VICT_BLESSE_F_0' VALUE="$NB_ENSEIG_VICT_BLESSE_F_0" >
+&nbsp;</TD>
+		<TD nowrap  class='td_right'>&nbsp;&nbsp;&nbsp;<INPUT NAME='NB_ENSEIG_VICT_BLESSE_T_0' TYPE='text'   ID='NB_ENSEIG_VICT_BLESSE_T_0' VALUE="$NB_ENSEIG_VICT_BLESSE_T_0" >
+&nbsp;</TD>
+	</TR>
+		<TR><TD COLSPAN='4' class='td_space_blanc'></TD></TR>
+	<TR class='ligne-paire-left'>
+		<TD  rowspan='1'   valign=top class='police_gras'>&nbsp;<span style='with:220px; display:inline-block'>Nombre des victimes disparus/Number of victims missing</span>&nbsp;</TD>
+		<TD nowrap  class='td_right'>&nbsp;&nbsp;&nbsp;<INPUT NAME='NB_ENSEIG_VICT_DISPARU_H_0' TYPE='text'   ID='NB_ENSEIG_VICT_DISPARU_H_0' VALUE="$NB_ENSEIG_VICT_DISPARU_H_0" >
+&nbsp;</TD>
+		<TD nowrap  class='td_right'>&nbsp;&nbsp;&nbsp;<INPUT NAME='NB_ENSEIG_VICT_DISPARU_F_0' TYPE='text'   ID='NB_ENSEIG_VICT_DISPARU_F_0' VALUE="$NB_ENSEIG_VICT_DISPARU_F_0" >
+&nbsp;</TD>
+		<TD nowrap  class='td_right'>&nbsp;&nbsp;&nbsp;<INPUT NAME='NB_ENSEIG_VICT_DISPARU_T_0' TYPE='text'   ID='NB_ENSEIG_VICT_DISPARU_T_0' VALUE="$NB_ENSEIG_VICT_DISPARU_T_0" >
+&nbsp;</TD>
+	</TR>
+		<TR><TD COLSPAN='4' class='td_space_blanc'></TD></TR>
+	<TR class='ligne-impaire-left'>
+		<TD  rowspan='1'   valign=top class='police_gras'>&nbsp;<span style='with:220px; display:inline-block'>Nombre des victimes morts /Number of dead victims</span>&nbsp;</TD>
+		<TD nowrap  class='td_right'>&nbsp;&nbsp;&nbsp;<INPUT NAME='NB_ENSEIG_VICT_MORTS_H_0' TYPE='text'   ID='NB_ENSEIG_VICT_MORTS_H_0' VALUE="$NB_ENSEIG_VICT_MORTS_H_0" >
+&nbsp;</TD>
+		<TD nowrap  class='td_right'>&nbsp;&nbsp;&nbsp;<INPUT NAME='NB_ENSEIG_VICT_MORTS_F_0' TYPE='text'   ID='NB_ENSEIG_VICT_MORTS_F_0' VALUE="$NB_ENSEIG_VICT_MORTS_F_0" >
+&nbsp;</TD>
+		<TD nowrap  class='td_right'>&nbsp;&nbsp;&nbsp;<INPUT NAME='NB_ENSEIG_VICT_MORTS_T_0' TYPE='text'   ID='NB_ENSEIG_VICT_MORTS_T_0' VALUE="$NB_ENSEIG_VICT_MORTS_T_0" >
+&nbsp;</TD>
+	</TR>
+		<TR><TD COLSPAN='4' class='td_space_blanc'></TD></TR>
+	<TR class='ligne-paire-left'>
+		<TD  rowspan='1'   valign=top class='police_gras'>&nbsp;<span style='with:220px; display:inline-block'>Combien d'enseignants sont présents et enseignent dans cet établissement aujourd'hui ? /</br>How many teachers are present and teaching at this school today? </span>&nbsp;</TD>
+		<TD nowrap  class='td_right'>&nbsp;&nbsp;&nbsp;<INPUT NAME='NB_ENSEIG_VICT_ENS_AUDJ_H_0' TYPE='text'   ID='NB_ENSEIG_VICT_ENS_AUDJ_H_0' VALUE="$NB_ENSEIG_VICT_ENS_AUDJ_H_0" >
+&nbsp;</TD>
+		<TD nowrap  class='td_right'>&nbsp;&nbsp;&nbsp;<INPUT NAME='NB_ENSEIG_VICT_ENS_AUDJ_F_0' TYPE='text'   ID='NB_ENSEIG_VICT_ENS_AUDJ_F_0' VALUE="$NB_ENSEIG_VICT_ENS_AUDJ_F_0" >
+&nbsp;</TD>
+		<TD nowrap  class='td_right'>&nbsp;&nbsp;&nbsp;<INPUT NAME='NB_ENSEIG_VICT_ENS_AUDJ_T_0' TYPE='text'   ID='NB_ENSEIG_VICT_ENS_AUDJ_T_0' VALUE="$NB_ENSEIG_VICT_ENS_AUDJ_T_0" >
+&nbsp;</TD>
+	</TR>
+</TABLE>
+<BR />
+							<DIV align=center id="submit_actions">
+								<TABLE border="0">
+									<TR>
+										<TD width="30%" align="center"><input style="width:98%; text-align:center;" type="button" id="btn_save_and_prev" name="btn_save_and_prev" value="&nbsp;&nbsp;<< Enregistrer & Précédant&nbsp;&nbsp;" onclick="Set_Element('save_and_prev', 'form1', 1); changer_action(); do_post('form1');"/></TD>
+										<TD width="40%" align="center"><input style="width:98%; text-align:center;" type="button" id="btn_save_only" name="btn_save_only" value="&nbsp;&nbsp;Enregistrer&nbsp;&nbsp;" onclick="javascript:changer_action(); do_post('form1')"/></TD>
+										<TD width="30%" align="center"><input style="width:98%; text-align:center;" type="button" id="btn_save_and_next" name="btn_save_and_next" value="&nbsp;&nbsp;Enregistrer & Suivant >>&nbsp;&nbsp;" onclick="Set_Element('save_and_next', 'form1', 1); changer_action(); do_post('form1');"/></TD>
+									</TR>
+								</TABLE>
+							</DIV>
+							<INPUT type="hidden" name="switch_theme_id" id="switch_theme_id">
+							<INPUT type="hidden" name="save_and_prev" id="save_and_prev">
+							<INPUT type="hidden" name="save_and_next" id="save_and_next">
+							</FORM></div>

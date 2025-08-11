@@ -1,0 +1,242 @@
+<BR/><script language="javascript" type="text/javascript">
+				var ctrlSaisieLst = new Array();
+
+				var do_submit = true;
+				function do_post(form_name){
+					/*requiredInputs = $('input[required]:not(:disabled)');
+					for(var i= 0; i < requiredInputs.length; i++)
+					{
+						 var cinput = requiredInputs[i];
+						 if(!$(cinput).val()) {
+							 return false;
+						 }
+					}*/
+					ctrl_saisie();
+					if( do_submit == true ){			eval('document.'+form_name+'.submit();');
+					}
+				}
+				
+				$(function() {
+					$.each(ctrlSaisieLst, function(idx, ctrlSaisie) {
+						if (ctrlSaisie[3] == "si") {
+							$("FORM").find('input[id^="'+ctrlSaisie[1]+'"]').click(function(index) {
+								desactiver_zone($(this).val(), ctrlSaisie[4].split(";")[0].split(","), ctrlSaisie[4].split(";")[1]);
+							});
+							$("FORM").find('input[id^="'+ctrlSaisie[1]+'"]').each(function(index) {
+								if ($(this).is(":checked")) {
+									desactiver_zone($(this).val(), ctrlSaisie[4].split(";")[0].split(","), ctrlSaisie[4].split(";")[1]);
+								}
+							});
+							if($("FORM").find('input[id^="'+ctrlSaisie[1]+'"]:checked').length == 0) {
+								desactiver_zone('', ctrlSaisie[4].split(";")[0].split(","), ctrlSaisie[4].split(";")[1]);
+							}
+						}
+					});	
+				});
+				</script>
+<script language='javascript' type='text/javascript'>
+var tab_chps = new Array();
+</script>
+<div align=center>
+<FORM ACTION='questionnaire.php?theme_frame=101' METHOD='POST' NAME='form1'>
+<TABLE class='table-questionnaire' border='1'>
+<CAPTION><B>INFORMATIONS GENERALES/ GENERAL INFORMATION</B></CAPTION>
+	<TR class='ligne-impaire-left'>
+		<TD colspan='4'>&nbsp;</br><b>Identification/Interview Identification </b>&nbsp;</TD>
+	</TR>
+		<TR><TD COLSPAN='4' class='td_space_blanc'></TD></TR>
+	<TR class='ligne-paire-left'>
+		<TD colspan='4'>&nbsp;Code Etablissement/School code :&nbsp;&nbsp;&nbsp;<INPUT NAME='CODE_ADMINISTRATIF_0' TYPE='text' size = 20  ID='CODE_ADMINISTRATIF_0' VALUE="$CODE_ADMINISTRATIF_0" >
+&nbsp;</TD>
+	</TR>
+		<TR><TD COLSPAN='4' class='td_space_blanc'></TD></TR>
+	<TR class='ligne-impaire-left'>
+		<TD colspan='4'>&nbsp;Date du remplissage/Date of assessment: &nbsp;&nbsp;&nbsp;<INPUT NAME='DATE_REMPLISSAGE_0' TYPE='text' size = 30  ID='DATE_REMPLISSAGE_0' VALUE="$DATE_REMPLISSAGE_0" >
+&nbsp;</TD>
+	</TR>
+		<TR><TD COLSPAN='4' class='td_space_blanc'></TD></TR>
+	<TR class='ligne-paire-left'>
+		<TD colspan='4'>&nbsp;Nom de l’enqueteur/Name(s) of Assessor(s):&nbsp;&nbsp;&nbsp;<INPUT NAME='NOM_ENQUETEUR_0' TYPE='text' size = 50  ID='NOM_ENQUETEUR_0' VALUE="$NOM_ENQUETEUR_0" >
+&nbsp;</TD>
+	</TR>
+		<TR><TD COLSPAN='4' class='td_space_blanc'></TD></TR>
+	<TR class='ligne-impaire-left'>
+		<TD   valign=top class='police_gras'>&nbsp;Contact de l’enqueteur/Contact of Assessor(s): &nbsp;</TD>
+		<TD nowrap  class='td_right'>Téléphone: &nbsp;&nbsp;&nbsp;<INPUT NAME='TEL_ENQUETEUR_0' TYPE='text' size = 30  ID='TEL_ENQUETEUR_0' VALUE="$TEL_ENQUETEUR_0" >
+&nbsp;</TD>
+		<TD nowrap  class='td_right'>Email/Courriel&nbsp;&nbsp;&nbsp;<INPUT NAME='EMAIL_ENQUETEUR_0' TYPE='text' size = 30  ID='EMAIL_ENQUETEUR_0' VALUE="$EMAIL_ENQUETEUR_0" >
+&nbsp;</TD>
+		<TD COLSPAN='1'>&nbsp;</TD>
+	</TR>
+		<TR><TD COLSPAN='4' class='td_space_blanc'></TD></TR>
+	<TR class='ligne-paire-left'>
+		<TD colspan='4'>&nbsp;</br><b>Localisation de l’établissement/School Location </b>&nbsp;</TD>
+	</TR>
+	<TR class='ligne-paire-left'>
+		<TD colspan=4 valign='top'>&nbsp;<table><tr>
+<td valign='top'><table>
+<tr>
+<td colspan="2" nowrap="nowrap"><b>LOCALISATION ADMINISTRATIVE                                                                         </b>&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td nowrap>
+<INPUT type='text' name='LOC_REG_0' id='LOC_REG_0' value="$LOC_REG_0" size=5 readonly>
+<INPUT type='button' onClick='OpenPopupLocEtab(0,1,3);' style='background-image: url(client-side/image/sav_loc.gif); height: 25px; width: 25px;'>
+<INPUT type='button' onClick='SuppLocEtab(0,3);' style='background-image: url(client-side/image/sup_loc.gif); height: 25px; width: 25px;'>
+</td>
+</tr>
+<tr>
+<td><div style='margin-left: 10px;'>REGION                                                                                              </div></td>
+<td><INPUT type='text' value="$LIBELLE_REG_0_0" name='LIBELLE_REG_0_0' id='LIBELLE_REG_0_0' size='20' readonly></td>
+</tr>
+<tr>
+<td><div style='margin-left: 10px;'>DEPARTEMENT                                                                                         </div></td>
+<td><INPUT type='text' value="$LIBELLE_REG_0_1" name='LIBELLE_REG_0_1' id='LIBELLE_REG_0_1' size='20' readonly></td>
+</tr>
+<tr>
+<td><div style='margin-left: 10px;'>ARRONDISSEMENT                                                                                      </div></td>
+<td><INPUT type='text' value="$LIBELLE_REG_0_2" name='LIBELLE_REG_0_2' id='LIBELLE_REG_0_2' size='20' readonly></td>
+</tr>
+</table></td>
+</tr></table>
+</TD>
+	</TR>
+		<TR><TD COLSPAN='4' class='td_space_blanc'></TD></TR>
+	<TR class='ligne-impaire-left'>
+		<TD colspan='4'>&nbsp;Coordonnées GPS/ GPS coordinates for Site : &nbsp;</TD>
+	</TR>
+		<TR><TD COLSPAN='4' class='td_space_blanc'></TD></TR>
+	<TR class='ligne-paire-left'>
+		<TD  class='td_left' colspan='2'>&nbsp;Longitude :&nbsp;&nbsp;&nbsp;<INPUT NAME='LONGITUDE_0' TYPE='text' size = 20  ID='LONGITUDE_0' VALUE="$LONGITUDE_0" >
+&nbsp;</TD>
+		<TD  class='td_left' colspan='2'>&nbsp;Latitude :  &nbsp;&nbsp;&nbsp;<INPUT NAME='LATTITUDE_0' TYPE='text' size = 20  ID='LATTITUDE_0' VALUE="$LATTITUDE_0" >
+&nbsp;</TD>
+	</TR>
+		<TR><TD COLSPAN='4' class='td_space_blanc'></TD></TR>
+	<TR class='ligne-impaire-left'>
+		<TD colspan='4'>&nbsp;</br><b>Details sur l’établissement/School Details</b>&nbsp;</TD>
+	</TR>
+		<TR><TD COLSPAN='4' class='td_space_blanc'></TD></TR>
+	<TR class='ligne-paire-left'>
+		<TD colspan='4'>&nbsp;<span style='with:220px; display:inline-block'> Nom de l’Etablissement/School name: </span>&nbsp;&nbsp;&nbsp;<INPUT NAME='NOM_ETABLISSEMENT_0' TYPE='text' size = 50  ID='NOM_ETABLISSEMENT_0' VALUE="$NOM_ETABLISSEMENT_0" >
+&nbsp;</TD>
+	</TR>
+		<TR><TD COLSPAN='4' class='td_space_blanc'></TD></TR>
+	<TR class='ligne-impaire-left'>
+		<TD colspan='4'>&nbsp;Nom du responsable/Name of Principal / Head teacher / in-charge: &nbsp;&nbsp;&nbsp;<INPUT NAME='NOM_RESPONSABLE_0' TYPE='text' size = 60  ID='NOM_RESPONSABLE_0' VALUE="$NOM_RESPONSABLE_0" >
+&nbsp;</TD>
+	</TR>
+		<TR><TD COLSPAN='4' class='td_space_blanc'></TD></TR>
+	<TR class='ligne-paire-left'>
+		<TD   valign=top class='police_gras'>&nbsp;Contact du responsable/Contact of principal :  &nbsp;</TD>
+		<TD nowrap  class='td_right'>Téléphone: &nbsp;&nbsp;&nbsp;<INPUT NAME='TEL_RESPONSABLE_0' TYPE='text' size = 30  ID='TEL_RESPONSABLE_0' VALUE="$TEL_RESPONSABLE_0" >
+&nbsp;</TD>
+		<TD nowrap  class='td_right'>Email/Courriel :&nbsp;&nbsp;&nbsp;<INPUT NAME='EMAIL_RESPONSABLE_0' TYPE='text' size = 20  ID='EMAIL_RESPONSABLE_0' VALUE="$EMAIL_RESPONSABLE_0" >
+&nbsp;</TD>
+		<TD COLSPAN='1'>&nbsp;</TD>
+	</TR>
+		<TR><TD COLSPAN='4' class='td_space_blanc'></TD></TR>
+	<TR class='ligne-impaire-left'>
+		<TD  rowspan='4'  valign=top class='police_gras'>&nbsp;Niveau d’enseignement/School level:&nbsp;</TD>
+		<TD class='td_right' nowrap>&nbsp;Préscolaire/Preschool&nbsp;<INPUT NAME='CODE_TYPE_NIVEAU_ENSEIGNEMENT_0' TYPE='radio'   ID='CODE_TYPE_NIVEAU_ENSEIGNEMENT_0_1' VALUE=$CODE_TYPE_NIVEAU_ENSEIGNEMENT_0_1>&nbsp;</TD>
+		<TD class='td_right' nowrap>&nbsp;Primaire/Primary&nbsp;<INPUT NAME='CODE_TYPE_NIVEAU_ENSEIGNEMENT_0' TYPE='radio'   ID='CODE_TYPE_NIVEAU_ENSEIGNEMENT_0_2' VALUE=$CODE_TYPE_NIVEAU_ENSEIGNEMENT_0_2>&nbsp;</TD>
+		<TD class='td_right' nowrap>&nbsp;1er Cycle Secondaire /Junior Secondary&nbsp;<INPUT NAME='CODE_TYPE_NIVEAU_ENSEIGNEMENT_0' TYPE='radio'   ID='CODE_TYPE_NIVEAU_ENSEIGNEMENT_0_3' VALUE=$CODE_TYPE_NIVEAU_ENSEIGNEMENT_0_3>&nbsp;</TD>
+	</TR>
+	<TR class='ligne-impaire-left'>
+		<TD class='td_right' nowrap>&nbsp;2nd Cycle Secondaire/Senior secondary&nbsp;<INPUT NAME='CODE_TYPE_NIVEAU_ENSEIGNEMENT_0' TYPE='radio'   ID='CODE_TYPE_NIVEAU_ENSEIGNEMENT_0_4' VALUE=$CODE_TYPE_NIVEAU_ENSEIGNEMENT_0_4>&nbsp;</TD>
+		<TD class='td_right' nowrap>&nbsp;1er et 2nd Cycle Secondaire/ 1st and 2nd Secondary&nbsp;<INPUT NAME='CODE_TYPE_NIVEAU_ENSEIGNEMENT_0' TYPE='radio'   ID='CODE_TYPE_NIVEAU_ENSEIGNEMENT_0_5' VALUE=$CODE_TYPE_NIVEAU_ENSEIGNEMENT_0_5>&nbsp;</TD>
+		<TD class='td_right' nowrap>&nbsp;Enseignement Normal/Normal Education&nbsp;<INPUT NAME='CODE_TYPE_NIVEAU_ENSEIGNEMENT_0' TYPE='radio'   ID='CODE_TYPE_NIVEAU_ENSEIGNEMENT_0_6' VALUE=$CODE_TYPE_NIVEAU_ENSEIGNEMENT_0_6>&nbsp;</TD>
+	</TR>
+	<TR class='ligne-impaire-left'>
+		<TD class='td_right' nowrap>&nbsp;Enseignement Supérieur/Higher Education&nbsp;<INPUT NAME='CODE_TYPE_NIVEAU_ENSEIGNEMENT_0' TYPE='radio'   ID='CODE_TYPE_NIVEAU_ENSEIGNEMENT_0_7' VALUE=$CODE_TYPE_NIVEAU_ENSEIGNEMENT_0_7>&nbsp;</TD>
+		<TD class='td_right' nowrap>&nbsp;Formation Professionnel/Professionnal Training&nbsp;<INPUT NAME='CODE_TYPE_NIVEAU_ENSEIGNEMENT_0' TYPE='radio'   ID='CODE_TYPE_NIVEAU_ENSEIGNEMENT_0_8' VALUE=$CODE_TYPE_NIVEAU_ENSEIGNEMENT_0_8>&nbsp;</TD>
+		<TD class='td_right' nowrap>&nbsp;Alphabetisation/ Alphabetization (CAF)&nbsp;<INPUT NAME='CODE_TYPE_NIVEAU_ENSEIGNEMENT_0' TYPE='radio'   ID='CODE_TYPE_NIVEAU_ENSEIGNEMENT_0_9' VALUE=$CODE_TYPE_NIVEAU_ENSEIGNEMENT_0_9>&nbsp;</TD>
+	</TR>
+	<TR class='ligne-impaire-left'>
+		<TD class='td_right' nowrap>&nbsp;Non formel/Non-formal (CEBNF)&nbsp;<INPUT NAME='CODE_TYPE_NIVEAU_ENSEIGNEMENT_0' TYPE='radio'   ID='CODE_TYPE_NIVEAU_ENSEIGNEMENT_0_10' VALUE=$CODE_TYPE_NIVEAU_ENSEIGNEMENT_0_10>&nbsp;</TD>
+		<TD class='td_right' nowrap>&nbsp;Extra-Scolaire/Extra-School&nbsp;<INPUT NAME='CODE_TYPE_NIVEAU_ENSEIGNEMENT_0' TYPE='radio'   ID='CODE_TYPE_NIVEAU_ENSEIGNEMENT_0_11' VALUE=$CODE_TYPE_NIVEAU_ENSEIGNEMENT_0_11>&nbsp;</TD>
+		<TD COLSPAN='1'>&nbsp;</TD>
+	</TR>
+		<TR><TD COLSPAN='4' class='td_space_blanc'></TD></TR>
+	<TR class='ligne-paire-left'>
+		<TD  rowspan='2'  valign=top class='police_gras'>&nbsp;Ordre d’enseignement/School order:&nbsp;</TD>
+		<TD class='td_right' nowrap>&nbsp;Public / government&nbsp;<INPUT NAME='CODE_TYPE_ORDRE_ENSEIGNEMENT_0' TYPE='radio'   ID='CODE_TYPE_ORDRE_ENSEIGNEMENT_0_1' VALUE=$CODE_TYPE_ORDRE_ENSEIGNEMENT_0_1>&nbsp;</TD>
+		<TD class='td_right' nowrap>&nbsp;Privé Laic/Lay Private&nbsp;<INPUT NAME='CODE_TYPE_ORDRE_ENSEIGNEMENT_0' TYPE='radio'   ID='CODE_TYPE_ORDRE_ENSEIGNEMENT_0_2' VALUE=$CODE_TYPE_ORDRE_ENSEIGNEMENT_0_2>&nbsp;</TD>
+		<TD class='td_right' nowrap>&nbsp;Confessionnel/Religious / Mission&nbsp;<INPUT NAME='CODE_TYPE_ORDRE_ENSEIGNEMENT_0' TYPE='radio'   ID='CODE_TYPE_ORDRE_ENSEIGNEMENT_0_3' VALUE=$CODE_TYPE_ORDRE_ENSEIGNEMENT_0_3>&nbsp;</TD>
+	</TR>
+	<TR class='ligne-paire-left'>
+		<TD class='td_right' nowrap>&nbsp;Communautaire/ Community &nbsp;<INPUT NAME='CODE_TYPE_ORDRE_ENSEIGNEMENT_0' TYPE='radio'   ID='CODE_TYPE_ORDRE_ENSEIGNEMENT_0_4' VALUE=$CODE_TYPE_ORDRE_ENSEIGNEMENT_0_4>&nbsp;</TD>
+		<TD COLSPAN='2'>&nbsp;</TD>
+	</TR>
+		<TR><TD COLSPAN='4' class='td_space_blanc'></TD></TR>
+	<TR class='ligne-impaire-left'>
+		<TD colspan='4'>&nbsp;L’établissement est-il toujours fonctionnel ? / Is this school currently functioning? &nbsp;&nbsp;&nbsp;Oui&nbsp;<INPUT NAME='ETABLISSEMENT_FONCTIONEL_Y_N_0' TYPE='radio'   ID='ETABLISSEMENT_FONCTIONEL_Y_N_0_1' VALUE=$ETABLISSEMENT_FONCTIONEL_Y_N_0_1>
+		&nbsp;&nbsp;&nbsp;&nbsp;Non&nbsp;<INPUT NAME='ETABLISSEMENT_FONCTIONEL_Y_N_0' TYPE='radio'   ID='ETABLISSEMENT_FONCTIONEL_Y_N_0_0' VALUE=$ETABLISSEMENT_FONCTIONEL_Y_N_0_0>
+&nbsp;</TD>
+	</TR>
+		<TR><TD COLSPAN='4' class='td_space_blanc'></TD></TR>
+	<TR class='ligne-paire-left'>
+		<TD colspan='4'>&nbsp;</br><b>Informations sur le répondant/Source of Information</b>&nbsp;</TD>
+	</TR>
+		<TR><TD COLSPAN='4' class='td_space_blanc'></TD></TR>
+	<TR class='ligne-impaire-left'>
+		<TD colspan='4'>&nbsp;Nom du répondant/Name of main information source used:&nbsp;&nbsp;&nbsp;<INPUT NAME='NOM_REPONDANT_0' TYPE='text' size = 50  ID='NOM_REPONDANT_0' VALUE="$NOM_REPONDANT_0" >
+&nbsp;</TD>
+	</TR>
+		<TR><TD COLSPAN='4' class='td_space_blanc'></TD></TR>
+	<TR class='ligne-paire-left'>
+		<TD colspan='4'>&nbsp;Fonction du répondant/Source’s title / position / role in school:&nbsp;&nbsp;&nbsp;<INPUT NAME='FONCTION_REPONDANT_0' TYPE='text' size = 40  ID='FONCTION_REPONDANT_0' VALUE="$FONCTION_REPONDANT_0" >
+&nbsp;</TD>
+	</TR>
+		<TR><TD COLSPAN='4' class='td_space_blanc'></TD></TR>
+	<TR class='ligne-impaire-left'>
+		<TD colspan='4'>&nbsp;Téléphone du répondant/Téléphone of information source :&nbsp;&nbsp;&nbsp;<INPUT NAME='TEL_REPONDANT_0' TYPE='text' size = 20  ID='TEL_REPONDANT_0' VALUE="$TEL_REPONDANT_0" >
+&nbsp;</TD>
+	</TR>
+		<TR><TD COLSPAN='4' class='td_space_blanc'></TD></TR>
+	<TR class='ligne-paire-left'>
+		<TD colspan='4'>&nbsp;</br><b>Informations sur la crise survenue/ Information on the crisis that occurred </b>&nbsp;</TD>
+	</TR>
+		<TR><TD COLSPAN='4' class='td_space_blanc'></TD></TR>
+	<TR class='ligne-impaire-left'>
+		<TD  rowspan='4'  valign=top class='police_gras'>&nbsp;a)	Quelle est la principale crise à laquelle l’établissement est actuellement confrontée ? / What is the main crisis the institution is currently facing?&nbsp;</TD>
+		<TD class='td_right' nowrap>&nbsp;Attaque contre l’établissement/Attack on the School &nbsp;<INPUT NAME='CODE_TYPE_CRISE_0' TYPE='radio'   ID='CODE_TYPE_CRISE_0_1' VALUE=$CODE_TYPE_CRISE_0_1>&nbsp;</TD>
+		<TD class='td_right' nowrap>&nbsp;Attaque contre des élèves et personnels / Attack on students and staff&nbsp;<INPUT NAME='CODE_TYPE_CRISE_0' TYPE='radio'   ID='CODE_TYPE_CRISE_0_2' VALUE=$CODE_TYPE_CRISE_0_2>&nbsp;</TD>
+		<TD class='td_right' nowrap>&nbsp;Utilisation militaire de l’établissement/Military use of the school&nbsp;<INPUT NAME='CODE_TYPE_CRISE_0' TYPE='radio'   ID='CODE_TYPE_CRISE_0_3' VALUE=$CODE_TYPE_CRISE_0_3>&nbsp;</TD>
+	</TR>
+	<TR class='ligne-impaire-left'>
+		<TD class='td_right' nowrap>&nbsp;Mouvements sociaux/ Social movements&nbsp;<INPUT NAME='CODE_TYPE_CRISE_0' TYPE='radio'   ID='CODE_TYPE_CRISE_0_4' VALUE=$CODE_TYPE_CRISE_0_4>&nbsp;</TD>
+		<TD class='td_right' nowrap>&nbsp;Endémie/épidémie/pandémie/&nbsp;<INPUT NAME='CODE_TYPE_CRISE_0' TYPE='radio'   ID='CODE_TYPE_CRISE_0_5' VALUE=$CODE_TYPE_CRISE_0_5>&nbsp;</TD>
+		<TD class='td_right' nowrap>&nbsp;Inondation/Flood&nbsp;<INPUT NAME='CODE_TYPE_CRISE_0' TYPE='radio'   ID='CODE_TYPE_CRISE_0_6' VALUE=$CODE_TYPE_CRISE_0_6>&nbsp;</TD>
+	</TR>
+	<TR class='ligne-impaire-left'>
+		<TD class='td_right' nowrap>&nbsp;Sècheresse / Drought&nbsp;<INPUT NAME='CODE_TYPE_CRISE_0' TYPE='radio'   ID='CODE_TYPE_CRISE_0_7' VALUE=$CODE_TYPE_CRISE_0_7>&nbsp;</TD>
+		<TD class='td_right' nowrap>&nbsp;Tempêtes /Storms&nbsp;<INPUT NAME='CODE_TYPE_CRISE_0' TYPE='radio'   ID='CODE_TYPE_CRISE_0_8' VALUE=$CODE_TYPE_CRISE_0_8>&nbsp;</TD>
+		<TD class='td_right' nowrap>&nbsp;Glissement de Terrain / Landslide&nbsp;<INPUT NAME='CODE_TYPE_CRISE_0' TYPE='radio'   ID='CODE_TYPE_CRISE_0_9' VALUE=$CODE_TYPE_CRISE_0_9>&nbsp;</TD>
+	</TR>
+	<TR class='ligne-impaire-left'>
+		<TD class='td_right' nowrap>&nbsp;Incendies /Fires&nbsp;<INPUT NAME='CODE_TYPE_CRISE_0' TYPE='radio'   ID='CODE_TYPE_CRISE_0_10' VALUE=$CODE_TYPE_CRISE_0_10>&nbsp;</TD>
+		<TD class='td_right' nowrap>&nbsp;Autres à préciser/ Other (s) to be specified&nbsp;<INPUT NAME='CODE_TYPE_CRISE_0' TYPE='radio'   ID='CODE_TYPE_CRISE_0_11' VALUE=$CODE_TYPE_CRISE_0_11>&nbsp;</TD>
+		<TD COLSPAN='1'>&nbsp;</TD>
+	</TR>
+		<TR><TD COLSPAN='4' class='td_space_blanc'></TD></TR>
+	<TR class='ligne-paire-left'>
+		<TD colspan='4'>&nbsp;b)	Date du début de la crise/Date of the start of the crisis&nbsp;&nbsp;&nbsp;<INPUT NAME='DATE_DEBUT_CRISE_0' TYPE='text' size = 30  ID='DATE_DEBUT_CRISE_0' VALUE="$DATE_DEBUT_CRISE_0" >
+&nbsp;</TD>
+	</TR>
+</TABLE>
+<BR />
+							<DIV align=center id="submit_actions">
+								<TABLE border="0">
+									<TR>
+										<TD width="30%" align="center"><input style="width:98%; text-align:center;" type="button" id="btn_save_and_prev" name="btn_save_and_prev" value="&nbsp;&nbsp;<< Enregistrer & Précédant&nbsp;&nbsp;" onclick="Set_Element('save_and_prev', 'form1', 1); changer_action(); do_post('form1');"/></TD>
+										<TD width="40%" align="center"><input style="width:98%; text-align:center;" type="button" id="btn_save_only" name="btn_save_only" value="&nbsp;&nbsp;Enregistrer&nbsp;&nbsp;" onclick="javascript:changer_action(); do_post('form1')"/></TD>
+										<TD width="30%" align="center"><input style="width:98%; text-align:center;" type="button" id="btn_save_and_next" name="btn_save_and_next" value="&nbsp;&nbsp;Enregistrer & Suivant >>&nbsp;&nbsp;" onclick="Set_Element('save_and_next', 'form1', 1); changer_action(); do_post('form1');"/></TD>
+									</TR>
+								</TABLE>
+							</DIV>
+							<INPUT type="hidden" name="switch_theme_id" id="switch_theme_id">
+							<INPUT type="hidden" name="save_and_prev" id="save_and_prev">
+							<INPUT type="hidden" name="save_and_next" id="save_and_next">
+							</FORM></div>

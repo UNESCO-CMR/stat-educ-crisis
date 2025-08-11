@@ -1,0 +1,99 @@
+<BR/><script language="javascript" type="text/javascript">
+				var ctrlSaisieLst = new Array();
+				ctrlSaisieLst[0] = new Array(40004, "NB_SALLE_CLASSE", "text", ">=", "NB_SALLE_FONCTIONNELLE", "Le nombre de salle de classe doit �tre sup�rieur � la salle de classe fonctionnelle !");
+				ctrlSaisieLst[1] = new Array(40005, "NB_SALLE_FONCTIONNELLE", "text", "<=", "NB_SALLE_CLASSE", "Le nombre de salle de classe fonctionnelle doit �tre inferieur ou �gal au nombre de salle de classe !");
+				ctrlSaisieLst[2] = new Array(40006, "MATERIAUX_TOUCHES_Y_N", "booleen", "si", "1;DOSSIER_ELEVE_Y_N,MAT_PEDAGOGIQUE_Y_N,TABLES_BANCS_Y_N,CLOTURE_Y_N,INSTAL_EAU_Y_N,INSTAL_ELECTRICITE_Y_N", "");
+
+				var do_submit = true;
+				function do_post(form_name){
+					/*requiredInputs = $('input[required]:not(:disabled)');
+					for(var i= 0; i < requiredInputs.length; i++)
+					{
+						 var cinput = requiredInputs[i];
+						 if(!$(cinput).val()) {
+							 return false;
+						 }
+					}*/
+					ctrl_saisie();
+					if( do_submit == true ){			eval('document.'+form_name+'.submit();');
+					}
+				}
+				
+				$(function() {
+					$.each(ctrlSaisieLst, function(idx, ctrlSaisie) {
+						if (ctrlSaisie[3] == "si") {
+							$("FORM").find('input[id^="'+ctrlSaisie[1]+'"]').click(function(index) {
+								desactiver_zone($(this).val(), ctrlSaisie[4].split(";")[0].split(","), ctrlSaisie[4].split(";")[1]);
+							});
+							$("FORM").find('input[id^="'+ctrlSaisie[1]+'"]').each(function(index) {
+								if ($(this).is(":checked")) {
+									desactiver_zone($(this).val(), ctrlSaisie[4].split(";")[0].split(","), ctrlSaisie[4].split(";")[1]);
+								}
+							});
+							if($("FORM").find('input[id^="'+ctrlSaisie[1]+'"]:checked').length == 0) {
+								desactiver_zone('', ctrlSaisie[4].split(";")[0].split(","), ctrlSaisie[4].split(";")[1]);
+							}
+						}
+					});	
+				});
+				</script>
+<script language='javascript' type='text/javascript'>
+var tab_chps = new Array();
+</script>
+<div align=center>
+<FORM ACTION='questionnaire.php?theme_frame=401' METHOD='POST' NAME='form1'>
+<TABLE class='table-questionnaire' border='1'>
+<CAPTION><B>3.	INFORMATION SUR L’ENVIRONNEMENT D’APPRENTISSAGE/ LEARNING ENVIRONMENT DATA</B></CAPTION>
+	<TR class='ligne-impaire-left'>
+		<TD colspan='4'>&nbsp;Nombre total de salle de classes/ Total number of classrooms&nbsp;&nbsp;&nbsp;<INPUT NAME='NB_SALLE_CLASSE_0' TYPE='text' size =10  ID='NB_SALLE_CLASSE_0' VALUE="$NB_SALLE_CLASSE_0" >
+&nbsp;</TD>
+	</TR>
+		<TR><TD COLSPAN='4' class='td_space_blanc'></TD></TR>
+	<TR class='ligne-paire-left'>
+		<TD colspan='4'>&nbsp;Nombre total de salle de classes toujours fonctionnelles/ Total number of classrooms still functional&nbsp;&nbsp;&nbsp;<INPUT NAME='NB_SALLE_FONCTIONNELLE_0' TYPE='text' size =10  ID='NB_SALLE_FONCTIONNELLE_0' VALUE="$NB_SALLE_FONCTIONNELLE_0" >
+&nbsp;</TD>
+	</TR>
+		<TR><TD COLSPAN='4' class='td_space_blanc'></TD></TR>
+	<TR class='ligne-impaire-left'>
+		<TD colspan='4'>&nbsp;Le matériel pédagogique, les mobiliers ou les commodités ont-ils été touchés à la suite de la survenue de la crise ? / <br>Have educational materials and furniture been affected following the outbreak of the crisis?&nbsp;&nbsp;&nbsp;Oui&nbsp;<INPUT NAME='MATERIAUX_TOUCHES_Y_N_0' TYPE='radio'   ID='MATERIAUX_TOUCHES_Y_N_0_1' VALUE=$MATERIAUX_TOUCHES_Y_N_0_1>
+		&nbsp;&nbsp;&nbsp;&nbsp;Non&nbsp;<INPUT NAME='MATERIAUX_TOUCHES_Y_N_0' TYPE='radio'   ID='MATERIAUX_TOUCHES_Y_N_0_0' VALUE=$MATERIAUX_TOUCHES_Y_N_0_0>
+&nbsp;</TD>
+	</TR>
+		<TR><TD COLSPAN='4' class='td_space_blanc'></TD></TR>
+	<TR class='ligne-paire-left'>
+		<TD  rowspan='2'   valign=top class='police_gras'>&nbsp;Si oui, lesquels/if Yes, Which ones :&nbsp;</TD>
+		<TD nowrap  class='td_right'>-	Dossier des élèves/Student file&nbsp;&nbsp;&nbsp;Oui&nbsp;<INPUT NAME='DOSSIER_ELEVE_Y_N_0' TYPE='radio'   ID='DOSSIER_ELEVE_Y_N_0_1' VALUE=$DOSSIER_ELEVE_Y_N_0_1>
+		&nbsp;&nbsp;&nbsp;&nbsp;Non&nbsp;<INPUT NAME='DOSSIER_ELEVE_Y_N_0' TYPE='radio'   ID='DOSSIER_ELEVE_Y_N_0_0' VALUE=$DOSSIER_ELEVE_Y_N_0_0>
+&nbsp;</TD>
+		<TD nowrap  class='td_right'>-	Matériel pédagogique/educational materiel&nbsp;&nbsp;&nbsp;Oui&nbsp;<INPUT NAME='MAT_PEDAGOGIQUE_Y_N_0' TYPE='radio'   ID='MAT_PEDAGOGIQUE_Y_N_0_1' VALUE=$MAT_PEDAGOGIQUE_Y_N_0_1>
+		&nbsp;&nbsp;&nbsp;&nbsp;Non&nbsp;<INPUT NAME='MAT_PEDAGOGIQUE_Y_N_0' TYPE='radio'   ID='MAT_PEDAGOGIQUE_Y_N_0_0' VALUE=$MAT_PEDAGOGIQUE_Y_N_0_0>
+&nbsp;</TD>
+		<TD nowrap  class='td_right'>-	Tables bancs/desks&nbsp;&nbsp;&nbsp;Oui&nbsp;<INPUT NAME='TABLES_BANCS_Y_N_0' TYPE='radio'   ID='TABLES_BANCS_Y_N_0_1' VALUE=$TABLES_BANCS_Y_N_0_1>
+		&nbsp;&nbsp;&nbsp;&nbsp;Non&nbsp;<INPUT NAME='TABLES_BANCS_Y_N_0' TYPE='radio'   ID='TABLES_BANCS_Y_N_0_0' VALUE=$TABLES_BANCS_Y_N_0_0>
+&nbsp;</TD>
+	<TR class='ligne-paire-left'>
+		<TD nowrap  class='td_right'>-	Clôture/Fence&nbsp;&nbsp;&nbsp;Oui&nbsp;<INPUT NAME='CLOTURE_Y_N_0' TYPE='radio'   ID='CLOTURE_Y_N_0_1' VALUE=$CLOTURE_Y_N_0_1>
+		&nbsp;&nbsp;&nbsp;&nbsp;Non&nbsp;<INPUT NAME='CLOTURE_Y_N_0' TYPE='radio'   ID='CLOTURE_Y_N_0_0' VALUE=$CLOTURE_Y_N_0_0>
+&nbsp;</TD>
+		<TD nowrap  class='td_right'>-	Installation d’eau/ Water installation&nbsp;&nbsp;&nbsp;Oui&nbsp;<INPUT NAME='INSTAL_EAU_Y_N_0' TYPE='radio'   ID='INSTAL_EAU_Y_N_0_1' VALUE=$INSTAL_EAU_Y_N_0_1>
+		&nbsp;&nbsp;&nbsp;&nbsp;Non&nbsp;<INPUT NAME='INSTAL_EAU_Y_N_0' TYPE='radio'   ID='INSTAL_EAU_Y_N_0_0' VALUE=$INSTAL_EAU_Y_N_0_0>
+&nbsp;</TD>
+		<TD nowrap  class='td_right'>-	Installation électrique/ Electrical Installation&nbsp;&nbsp;&nbsp;Oui&nbsp;<INPUT NAME='INSTAL_ELECTRICITE_Y_N_0' TYPE='radio'   ID='INSTAL_ELECTRICITE_Y_N_0_1' VALUE=$INSTAL_ELECTRICITE_Y_N_0_1>
+		&nbsp;&nbsp;&nbsp;&nbsp;Non&nbsp;<INPUT NAME='INSTAL_ELECTRICITE_Y_N_0' TYPE='radio'   ID='INSTAL_ELECTRICITE_Y_N_0_0' VALUE=$INSTAL_ELECTRICITE_Y_N_0_0>
+&nbsp;</TD>
+	</TR>
+</TABLE>
+<BR />
+							<DIV align=center id="submit_actions">
+								<TABLE border="0">
+									<TR>
+										<TD width="30%" align="center"><input style="width:98%; text-align:center;" type="button" id="btn_save_and_prev" name="btn_save_and_prev" value="&nbsp;&nbsp;<< Enregistrer & Précédant&nbsp;&nbsp;" onclick="Set_Element('save_and_prev', 'form1', 1); changer_action(); do_post('form1');"/></TD>
+										<TD width="40%" align="center"><input style="width:98%; text-align:center;" type="button" id="btn_save_only" name="btn_save_only" value="&nbsp;&nbsp;Enregistrer&nbsp;&nbsp;" onclick="javascript:changer_action(); do_post('form1')"/></TD>
+										<TD width="30%" align="center"><input style="width:98%; text-align:center;" type="button" id="btn_save_and_next" name="btn_save_and_next" value="&nbsp;&nbsp;Enregistrer & Suivant >>&nbsp;&nbsp;" onclick="Set_Element('save_and_next', 'form1', 1); changer_action(); do_post('form1');"/></TD>
+									</TR>
+								</TABLE>
+							</DIV>
+							<INPUT type="hidden" name="switch_theme_id" id="switch_theme_id">
+							<INPUT type="hidden" name="save_and_prev" id="save_and_prev">
+							<INPUT type="hidden" name="save_and_next" id="save_and_next">
+							</FORM></div>
